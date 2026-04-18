@@ -16,15 +16,7 @@ class _Config(NamedTuple):
 async def _worker(
     async_fn: Callable[[T], Awaitable], index: int, value: T, config: _Config
 ) -> None:
-    result = await async_fn(value)
-
-    if config.send_to is not None:
-        if config.include_index:
-            result = (index, result)
-        await config.send_to.send(result)
-
-    for state in config.meter_states:
-        await state.notify_task_finished()
+    pass
 
 
 async def run_on_each(

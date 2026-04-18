@@ -71,15 +71,7 @@ def amap(
 
                     async def sender() -> None:
                         # Make any `async for ... in results: ...` terminate.
-                        with send_channel:
-                            await run_on_each(
-                                async_fn,
-                                args,
-                                max_at_once=max_at_once,
-                                max_per_second=max_per_second,
-                                _include_index=_include_index,
-                                _send_to=send_channel,
-                            )
+                        pass
 
                     task_group.start_soon(cast(Callable, sender))
 
